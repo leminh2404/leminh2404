@@ -20,9 +20,13 @@ jobs:
         timeout-minutes: 10
 
         steps:
-            - uses: actions/checkout@v4
-              with:
-                  fetch-depth: 0
+            - name: Checkout (repo sha256)
+              run: |
+                  git init --object-format=sha256 .
+                  git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+                  git fetch origin master
+                  git checkout -B master origin/master
+                  git rev-parse --show-object-format
 
             - name: Generate profile summary cards
               uses: vn7n24fzkq/github-profile-summary-cards@release
@@ -42,7 +46,6 @@ jobs:
 
             - name: Push snake to output branch
               run: |
-                  git rev-parse --show-object-format
                   mkdir -p /tmp/snake && cp dist/*.svg /tmp/snake/
                   git config user.name "github-actions[bot]"
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
