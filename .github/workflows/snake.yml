@@ -19,7 +19,7 @@ jobs:
             - name: Generate github-contribution-grid-snake.svg
               uses: Platane/snk/svg-only@v3
               with:
-                  github_user_name: ${{ github.repository_owner }}
+                  github_user_name: leminh2404
                   outputs: |
                       dist/github-contribution-grid-snake.svg
                       dist/github-contribution-grid-snake-dark.svg?palette=github-dark
@@ -30,7 +30,7 @@ jobs:
                   git init --object-format=sha1
                   git checkout -b output
                   git config user.name "github-actions[bot]"
-                  git config user.email "github-actions[bot]@https://github.com"
+                  git config user.email "41898282+github-actions[bot]@https://github.com"
                   git add .
                   git commit -m "Update snake animation"
-                  git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@https://github.com{{ github.repository }}.git" output
+                  git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@https://github.com" output
