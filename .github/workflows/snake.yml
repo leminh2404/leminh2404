@@ -1,4 +1,4 @@
-name: Generate Snake
+name: Generate Snake & Profile Cards
 
 on:
     schedule:
@@ -8,14 +8,30 @@ on:
         branches:
             - master
 
+concurrency:
+    group: profile-generate
+    cancel-in-progress: false
+
 jobs:
     generate:
         permissions:
             contents: write
         runs-on: ubuntu-latest
-        timeout-minutes: 5
+        timeout-minutes: 10
 
         steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Generate profile summary cards
+              uses: vn7n24fzkq/github-profile-summary-cards@release
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              with:
+                  USERNAME: ${{ github.repository_owner }}
+                  BRANCH_NAME: master
+
             - name: Generate snake
               uses: Platane/snk/svg-only@v3
               with:
@@ -24,13 +40,21 @@ jobs:
                       dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#f7768e&color_dots=#1a1b27,#2d2f55,#4b4f9c,#7aa2f7,#7dcfff
                       dist/github-contribution-grid-snake.svg?color_snake=#7c3aed&color_dots=#ebedf0,#c4b5fd,#a78bfa,#8b5cf6,#6d28d9
 
-            - name: Push to output branch
+            - name: Push snake to output branch
               run: |
-                  cd dist
-                  git init
-                  git checkout -b output
+                  git rev-parse --show-object-format
+                  mkdir -p /tmp/snake && cp dist/*.svg /tmp/snake/
                   git config user.name "github-actions[bot]"
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-                  git add .
-                  git commit -m "Update snake animation"
-                  git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
+                  if git ls-remote --exit-code --heads origin output; then
+                      git fetch origin output
+                      git checkout -f -B output origin/output
+                  else
+                      git checkout --orphan output
+                  fi
+                  git rm -rf --ignore-unmatch .
+                  git clean -fdx
+                  cp /tmp/snake/*.svg .
+                  git add *.svg
+                  git commit -m "Update snake animation" || echo "No changes"
+                  git push origin output
