@@ -9,7 +9,7 @@ on:
     # Runs whenever you push to the main branch
     push:
         branches:
-            - main
+            - master
 
 jobs:
     generate:
