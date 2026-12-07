@@ -61,9 +61,9 @@ Experimenting with local LLMs, coding agents, MCP servers, knowledge graphs, and
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=leminh2404&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" alt="GitHub Statistics" />
+<img height="165" src="./profile-summary-card-output/tokyonight/3-stats.svg" alt="GitHub Statistics" />
 
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=leminh2404&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />
+<img height="165" src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" alt="Top Languages" />
 
 </div>
 
